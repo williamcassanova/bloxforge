@@ -1,8 +1,37 @@
-# BLOXFORGE
+<p align="center"><img src="docs/images/banner.svg" alt="BLOXFORGE" width="100%"></p>
 
-**Headless Roblox development SDK, built in Rust for AI-assisted development on Android/Termux.**
+<p align="center">
+  <a href="https://github.com/williamcassanova/bloxforge/actions"><img alt="CI" src="https://github.com/williamcassanova/bloxforge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/williamcassanova/bloxforge/releases"><img alt="Release" src="https://img.shields.io/github/v/release/williamcassanova/bloxforge"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Termux%20ARM64-orange">
+</p>
 
-BLOXFORGE is an independent offline authoring tool, not Roblox Studio or the Roblox game engine. It provides noninteractive CLI commands for coding agents and developers who want to create, inspect, edit, preview, test, and package Roblox places without a desktop editor.
+**Create Roblox places, generate textured 3D assets, render previews and test gameplay from the command line — on an Android phone.** Built with Rust for developers and coding agents.
+
+[Download](https://github.com/williamcassanova/bloxforge/releases/latest) · [Quick start](#quick-start) · [Agent guide](sdk/AGENTS.md) · [Contribute](CONTRIBUTING.md)
+
+BLOXFORGE is an independent offline SDK, not Roblox Studio or a complete Roblox game engine.
+
+## Real render previews
+
+<p align="center"><img src="docs/images/landscape.png" alt="CPU-rendered landscape with buildings and terrain" width="95%"></p>
+<table><tr><td><img src="docs/images/cottage.png" alt="Procedurally generated cottage"></td><td><img src="docs/images/shop.png" alt="Procedurally generated shop"></td></tr><tr><td>Native Rust cottage generator</td><td>Native Rust shop generator</td></tr></table>
+
+These are actual BLOXFORGE CPU-rendered previews from Termux, not Roblox screenshots or concept art. The landscape includes existing test assets; the cottage and shop are procedural GLB outputs.
+
+## Install (ARM64 Termux)
+
+Download the prebuilt archive from [v1.0.0 releases](https://github.com/williamcassanova/bloxforge/releases/tag/v1.0.0), or review and run the installer:
+
+```sh
+curl -fLO https://raw.githubusercontent.com/williamcassanova/bloxforge/main/scripts/install.sh
+sh install.sh
+export PATH="$HOME/.local/bin:$PATH"
+bloxforge --version
+```
+
+The installer checks the archive checksum and refuses to overwrite an existing installation. Luau testing still requires separately configured Lune and Ubuntu proot (see below).
 
 ## Capabilities
 
