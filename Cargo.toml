@@ -1,0 +1,19 @@
+[package]
+name = "bloxforge"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Headless Roblox place authoring and AI development CLI"
+repository = "https://github.com/williamcassanova/bloxforge"
+readme = "README.md"
+[dependencies]
+anyhow = "1"
+rbx_dom_weak = "4.2"
+rbx_binary = "3.0.1"
+rbx_xml = "3.0.1"
+serde_json = "1"
+png = "0.17"
+[profile.dev]
+debug = 0
+incremental = false
+opt-level = 0

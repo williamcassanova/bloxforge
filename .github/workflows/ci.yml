@@ -1,0 +1,23 @@
+name: Rust CLI smoke test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: cargo build --locked
+      - name: Offline smoke test
+        run: |
+          B=target/debug/bloxforge
+          "$B" --version
+          "$B" project new /tmp/bf-demo --name Demo
+          "$B" -p /tmp/bf-demo/place.rbxlx validate
+          "$B" -p /tmp/bf-demo/place.rbxlx build --skip-luau
+          "$B" asset generate cottage /tmp/bf-demo/assets/cottage.glb
+          "$B" mesh inspect /tmp/bf-demo/assets/cottage.glb
+          "$B" mesh render /tmp/bf-demo/assets/cottage.glb --output /tmp/bf-demo/previews/cottage.png --width 400 --height 300
