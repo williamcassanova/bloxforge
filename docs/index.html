@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BLOXFORGE: an open-source Rust CLI SDK for offline Roblox place authoring, procedural GLB assets and testing on Android Termux.">
+<meta property="og:title" content="BLOXFORGE — Build worlds from the terminal">
+<meta property="og:description" content="Open-source headless development SDK. Rust, Android, Termux.">
+<meta property="og:image" content="https://williamcassanova.github.io/bloxforge/images/cottage.png">
+<meta name="theme-color" content="#101820">
+<title>BLOXFORGE — Headless world development SDK</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="#home"><img src="images/logo.svg" alt="" width="38" height="38"> BLOXFORGE</a><nav><a href="#features">Features</a><a href="#start">Quick start</a><a href="https://github.com/williamcassanova/bloxforge">GitHub ↗</a></nav></header>
+<main id="home" class="wrap">
+<section class="hero"><div><p class="eyebrow">OPEN SOURCE / RUST / ANDROID</p><h1>Build worlds.<br><em>From the terminal.</em></h1><p class="lead">A headless development toolkit for Roblox place authoring, procedural assets, CPU previews and offline gameplay tests.</p><div class="actions"><a class="button" href="https://github.com/williamcassanova/bloxforge/releases/tag/v1.0.0">Download v1.0.0</a><a class="button secondary" href="https://github.com/williamcassanova/bloxforge">Explore source</a></div><p class="quiet">MIT license · ARM64 Termux · 2.4 MB compressed executable</p></div><div class="heroart"><img src="images/cottage.png" alt="Actual BLOXFORGE render of a procedural cottage"><span>CPU RENDER / PROCEDURAL GLB</span></div></section>
+<section class="stats"><div><strong>13</strong><span>Asset generators</span></div><div><strong>Rust</strong><span>Native CLI</span></div><div><strong>Offline</strong><span>Authoring & previews</span></div></section>
+<section id="features"><p class="eyebrow">TOOLKIT</p><h2>One command line. Many building blocks.</h2><div class="cards">
+<article><small>01 / AUTHOR</small><h3>Place editor</h3><p>Read, modify and export RBXLX and RBXL. Inspect instance trees and apply batch edits.</p></article>
+<article><small>02 / CREATE</small><h3>Procedural assets</h3><p>Generate cottages, shops, trees, crops and props with UVs and embedded textures.</p></article>
+<article><small>03 / VISUALIZE</small><h3>CPU rendering</h3><p>GGX material shading, lighting presets, shadows and antialiasing for static GLB previews.</p></article>
+<article><small>04 / TEST</small><h3>Luau mock runtime</h3><p>Exercise trusted scripts using a limited offline API adapter, events and virtual time.</p></article>
+<article><small>05 / PACKAGE</small><h3>Local releases</h3><p>Validate builds, create checksummed snapshots and prepare dry-run publishing plans.</p></article>
+<article><small>06 / AUTOMATE</small><h3>Agent-ready SDK</h3><p>Machine-readable command schema, project scaffolding and a coding-agent guide.</p></article>
+</div></section>
+<section id="gallery"><p class="eyebrow">ACTUAL OUTPUT</p><h2>From procedural geometry to previews.</h2><div class="gallery"><figure><img loading="lazy" src="images/landscape.png" alt="Landscape preview with terrain, river and buildings"><figcaption>Terrain and asset scene preview</figcaption></figure><figure><img loading="lazy" src="images/shop.png" alt="Procedurally generated shop with wooden facade"><figcaption>Native Rust shop generator</figcaption></figure></div><p class="quiet">These images were rendered by BLOXFORGE, not captured from Roblox gameplay. The landscape uses existing test models.</p></section>
+<section id="demo"><p class="eyebrow">DEMO</p><h2>See the real CLI outputs.</h2><video controls playsinline preload="metadata" poster="images/cottage.png" src="images/demo.mp4">Your browser does not support video.</video><p class="quiet">A short edited demonstration of genuine render outputs and commands, not a live gameplay recording.</p></section>
+<section id="start"><p class="eyebrow">GET STARTED</p><h2>Try it on ARM64 Termux.</h2><p>Review the installer before running it. The archive checksum is verified and existing installs are not overwritten.</p><div class="terminal"><div><span></span><span></span><span></span> <small>TERMUX / SHELL</small></div><pre><code id="install">curl -fLO https://raw.githubusercontent.com/williamcassanova/bloxforge/main/scripts/install.sh
+sh install.sh
+export PATH="$HOME/.local/bin:$PATH"
+bloxforge --version</code></pre><button type="button" data-copy="install">Copy commands</button></div>
+<div class="terminal"><pre><code id="quick">bloxforge project new demo
+bloxforge asset generate cottage demo/assets/house.glb
+bloxforge mesh render demo/assets/house.glb --output demo/previews/house.png</code></pre><button type="button" data-copy="quick">Copy commands</button></div><p>Luau compilation and runtime tests additionally require a compatible Lune binary and Ubuntu proot. See the <a href="https://github.com/williamcassanova/bloxforge#build-on-android-termux">installation guide</a>.</p></section>
+<section class="limits"><p class="eyebrow">PROJECT SCOPE</p><h2>What it is — and what it is not.</h2><p>BLOXFORGE is an early integrated offline SDK, not Roblox Studio or a full Roblox engine. Physics, animation, place previews and mock APIs are approximations. Live publishing, full networking, asset uploads and exact engine rendering are not implemented. Real Roblox playtesting remains necessary.</p><a href="https://github.com/williamcassanova/bloxforge/blob/main/CONTRIBUTING.md">Contribute improvements ↗</a></section>
+</main><footer class="wrap"><span>BLOXFORGE / MIT License</span><span>Independent project. Not affiliated with Roblox Corporation.</span><a href="https://github.com/williamcassanova/bloxforge/issues">Report an issue</a></footer>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copied';}catch(e){b.textContent='Select and copy the code';}}));</script>
+</body></html>
